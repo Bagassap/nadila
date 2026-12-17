@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#5a1220">
+  <title>Kirim Undangan · Awan &amp; Dila</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Montserrat:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --maroon: #5a1220;
+      --maroon-d: #3d0c16;
+      --maroon-l: #8b2635;
+      --gold: #C49A55;
+      --gold-d: #a8763a;
+      --gold-l: #e9cf98;
+      --cream: #fffaf2;
+      --cream-2: #f6ead3;
+      --ink: #3d0c16;
+      --muted: #8c6a5a;
+      --wa: #25d366
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%
+    }
+
+    body {
+      min-height: 100dvh;
+      font-family: 'Montserrat', sans-serif;
+      color: var(--ink);
+      background: linear-gradient(180deg, #fffaf2 0%, #f3e6cf 100%) fixed;
+      display: flex;
+      justify-content: center
+    }
+
+    .app {
+      width: 100%;
+      max-width: 520px;
+      padding: 0 16px 60px
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+      color: inherit
+    }
+
+    button {
+      cursor: pointer;
+      border: 0;
+      background: none
+    }
+
+    .head {
+      position: relative;
+      margin: 0 -16px;
+      padding: 34px 20px 30px;
+      text-align: center;
+      color: var(--cream-2);
+      background: radial-gradient(130% 120% at 100% 0, #7a1d2e, #5a1220 55%, #3d0c16);
+      border-radius: 0 0 32px 32px;
+      overflow: hidden
+    }
+
+    .head::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url("aset/web/batik-h.webp") center bottom / 220px auto repeat-x;
+      opacity: .14;
+      pointer-events: none
+    }
+
+    .head small {
+      font-weight: 600;
+      font-size: .58rem;
+      letter-spacing: .4em;
+      text-transform: uppercase;
+      color: var(--gold-l)
+    }
+
+    .head h1 {
+      margin-top: 6px;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 400;
+      font-size: 2.3rem;
+      line-height: 1
+    }
+
+    .head h1 em {
+      font-style: italic;
+      font-weight: 300;
+      color: var(--gold-l)
+    }
+
+    .head p {
+      margin-top: 8px;
+      font-size: .72rem;
+      opacity: .85
+    }
+
+    .lock-btn {
+      position: absolute;
+      z-index: 1;
+      top: 14px;
+      right: 14px;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: .6rem;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--cream-2);
+      border: 1px solid rgba(233, 207, 152, .5)
+    }
+
+    .gate {
+      margin-top: 40px;
+      padding: 26px 20px;
+      border-radius: 24px;
+      background: #fff;
+      box-shadow: 0 18px 40px rgba(42, 8, 16, .12), 0 0 0 1px rgba(196, 154, 85, .35);
+      text-align: center
+    }
+
+    .gate h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 400;
+      font-size: 1.6rem;
+      color: var(--maroon)
+    }
+
+    .gate p {
+      margin-top: 4px;
+      font-size: .72rem;
+      color: var(--muted)
+    }
+
+    .pin {
+      width: 100%;
+      margin-top: 18px;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(196, 154, 85, .5);
+      background: var(--cream);
+      text-align: center;
+      font-size: 1.4rem;
+      letter-spacing: .5em;
+      outline: none
+    }
+
+    .pin:focus {
+      border-color: var(--maroon-l)
+    }
+
+    .gate.err .pin {
+      border-color: #c0392b;
+      animation: shake .4s
+    }
+
+    .gate-msg {
+      min-height: 1.2em;
+      margin-top: 8px;
+      font-size: .68rem;
+      color: #c0392b
+    }
+
+    .tabs {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      margin: 22px 0 16px;
+      padding: 4px;
+      border-radius: 30px;
+      background: #efe1c8
+    }
+
+    .tabs button {
+      position: relative;
+      z-index: 1;
+      padding: 10px 4px;
+      font-size: .66rem;
+      font-weight: 600;
+      color: var(--muted);
+      transition: color .3s
+    }
+
+    .tabs button.on {
+      color: #fff
+    }
+
+    .tabs i {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 4px;
+      width: calc((100% - 8px) / 3);
+      border-radius: 30px;
+      background: linear-gradient(135deg, var(--maroon-l), var(--maroon));
+      box-shadow: 0 4px 10px rgba(90, 18, 32, .3);
+      transition: transform .4s cubic-bezier(.3, 1.3, .5, 1)
+    }
+
+    .pane {
+      display: none
+    }
+
+    .pane.on {
+      display: block;
+      animation: up .4s ease both
+    }
+
+    .card {
+      padding: 18px 16px;
+      border-radius: 22px;
+      background: #fff;
+      box-shadow: 0 14px 30px rgba(42, 8, 16, .1), 0 0 0 1px rgba(196, 154, 85, .3)
+    }
+
+    .card+.card {
+      margin-top: 14px
+    }
+
+    .card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.35rem;
+      color: var(--maroon)
+    }
+
+    .card .sub {
+      margin-top: 2px;
+      font-size: .66rem;
+      line-height: 1.6;
+      color: var(--muted)
+    }
+
+    .f {
+      display: block;
+      margin-top: 14px
+    }
+
+    .f>span {
+      display: block;
+      margin-bottom: 6px;
+      font-size: .56rem;
+      font-weight: 600;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--maroon-l)
+    }
+
+    .f>span em {
+      font-style: normal;
+      font-weight: 500;
+      letter-spacing: .05em;
+      text-transform: none;
+      color: #a99282
+    }
+
+    .f input,
+    .f textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(196, 154, 85, .4);
+      background: var(--cream);
+      font-size: .85rem;
+      outline: none;
+      transition: border-color .25s
+    }
+
+    .f textarea {
+      min-height: 150px;
+      resize: vertical;
+      line-height: 1.6
+    }
+
+    .f input:focus,
+    .f textarea:focus {
+      border-color: var(--maroon-l)
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 16px;
+      border-radius: 30px;
+      font-size: .66rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: #fff;
+      background: linear-gradient(135deg, var(--maroon-l), var(--maroon));
+      box-shadow: 0 8px 18px rgba(90, 18, 32, .25);
+      transition: transform .2s
+    }
+
+    .btn:active {
+      transform: scale(.96)
+    }
+
+    .btn svg {
+      width: 15px;
+      height: 15px;
+      fill: currentColor;
+      flex-shrink: 0
+    }
+
+    .btn.wa {
+      background: linear-gradient(135deg, #2fd770, #1da851);
+      box-shadow: 0 8px 18px rgba(29, 168, 81, .3)
+    }
+
+    .btn.ghost {
+      color: var(--maroon);
+      background: #fff;
+      box-shadow: inset 0 0 0 1.5px var(--gold)
+    }
+
+    .btn.full {
+      width: 100%;
+      margin-top: 16px
+    }
+
+    .btn.sm {
+      padding: 9px 12px;
+      font-size: .58rem
+    }
+
+    .result {
+      display: none;
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #fffdf8, #f8eedb);
+      box-shadow: inset 0 0 0 1px rgba(196, 154, 85, .45)
+    }
+
+    .result.on {
+      display: block;
+      animation: up .4s ease both
+    }
+
+    .result small {
+      font-size: .54rem;
+      font-weight: 600;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--gold-d)
+    }
+
+    .result .to {
+      margin: 2px 0 10px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      line-height: 1.1;
+      color: var(--maroon)
+    }
+
+    .link {
+      display: block;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #fff;
+      border: 1px dashed rgba(139, 38, 53, .35);
+      font-size: .7rem;
+      line-height: 1.5;
+      color: var(--maroon-l);
+      word-break: break-all
+    }
+
+    .acts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px
+    }
+
+    .acts .wa {
+      grid-column: 1 / -1
+    }
+
+    .list {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 2px
+    }
+
+    .row+.row {
+      border-top: 1px solid rgba(196, 154, 85, .25)
+    }
+
+    .av {
+      flex: 0 0 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: #fff;
+      background: linear-gradient(135deg, var(--gold), var(--gold-d))
+    }
+
+    .row.sent .av {
+      background: linear-gradient(135deg, #2fd770, #1da851)
+    }
+
+    .who {
+      flex: 1;
+      min-width: 0
+    }
+
+    .who b {
+      display: block;
+      font-size: .78rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis
+    }
+
+    .who span {
+      display: block;
+      font-size: .6rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis
+    }
+
+    .row.sent .who span::before {
+      content: "✓ Terkirim · ";
+      color: #1da851;
+      font-weight: 600
+    }
+
+    .icon-btn {
+      flex: 0 0 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: inset 0 0 0 1px rgba(196, 154, 85, .6)
+    }
+
+    .icon-btn svg {
+      width: 15px;
+      height: 15px;
+      fill: var(--maroon-l)
+    }
+
+    .icon-btn.wa {
+      background: var(--wa);
+      box-shadow: 0 4px 10px rgba(29, 168, 81, .3)
+    }
+
+    .icon-btn.wa svg {
+      fill: #fff
+    }
+
+    .empty {
+      padding: 20px 0 6px;
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      color: var(--muted)
+    }
+
+    .bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 12px
+    }
+
+    .bar span {
+      font-size: .62rem;
+      color: var(--muted)
+    }
+
+    .search {
+      width: 100%;
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 30px;
+      border: 1.5px solid rgba(196, 154, 85, .4);
+      background: var(--cream);
+      font-size: .78rem;
+      outline: none
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px
+    }
+
+    .tags code {
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: #f3e6cf;
+      font-size: .64rem;
+      color: var(--maroon)
+    }
+
+    .preview {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 14px 14px 14px 4px;
+      background: #dcf8c6;
+      font-size: .72rem;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, .08)
+    }
+
+    .preview-wrap {
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 16px;
+      background: #ece5dd
+    }
+
+    .preview-wrap small {
+      font-size: .54rem;
+      font-weight: 600;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: #6b6b6b
+    }
+
+    .note {
+      margin-top: 18px;
+      font-size: .62rem;
+      line-height: 1.6;
+      text-align: center;
+      color: var(--muted)
+    }
+
+    #toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      z-index: 9;
+      padding: 10px 18px;
+      border-radius: 30px;
+      background: var(--maroon-d);
+      color: var(--cream-2);
+      font-size: .72rem;
+      transform: translate(-50%, 80px);
+      opacity: 0;
+      transition: .35s
+    }
+
+    #toast.show {
+      transform: translate(-50%, 0);
+      opacity: 1
+    }
+
+    [hidden] {
+      display: none !important
+    }
+
+    @keyframes up {
+      from {
+        opacity: 0;
+        transform: translateY(10px)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    @keyframes shake {
+
+      20%,
+      60% {
+        transform: translateX(-6px)
+      }
+
+      40%,
+      80% {
+        transform: translateX(6px)
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+    <header class="head">
+      <button class="lock-btn" id="lockBtn" hidden>Kunci</button>
+      <small>Khusus Pengantin</small>
+      <h1>Awan <em>&amp;</em> Dila</h1>
+      <p>Buat &amp; bagikan undangan untuk setiap tamu</p>
+    </header>
+
+    <section class="gate" id="gate">
+      <h2>Masukkan PIN</h2>
+      <p>Halaman ini hanya untuk kedua mempelai</p>
+      <input class="pin" id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="••••••">
+      <div class="gate-msg" id="gateMsg"></div>
+      <button class="btn full" id="pinBtn">Masuk</button>
+    </section>
+
+    <main id="main" hidden>
+      <nav class="tabs" id="tabs">
+        <button class="on" data-t="satu">Satu Tamu</button>
+        <button data-t="banyak">Banyak Tamu</button>
+        <button data-t="pesan">Atur Pesan</button>
+        <i></i>
+      </nav>
+
+      <section class="pane on" data-p="satu">
+        <div class="card">
+          <h3>Undangan untuk tamu</h3>
+          <p class="sub">Ketik nama tamu, link undangan akan langsung muncul dengan nama tersebut di sampul.</p>
+          <label class="f"><span>Nama Tamu</span><input id="sNama" maxlength="60" placeholder="contoh: Bapak Ahmad &amp; Keluarga" autocomplete="off"></label>
+          <label class="f"><span>Alamat / Asal <em>(opsional)</em></span><input id="sDi" maxlength="60" placeholder="contoh: Limpung" autocomplete="off"></label>
+          <label class="f"><span>Nomor WhatsApp <em>(opsional, langsung ke chat tamu)</em></span><input id="sHp" inputmode="tel" maxlength="20" placeholder="contoh: 0812xxxxxxx" autocomplete="off"></label>
+
+          <div class="result" id="sRes">
+            <small>Link undangan untuk</small>
+            <div class="to" id="sTo"></div>
+            <a class="link" id="sLink" target="_blank" rel="noopener"></a>
+            <div class="acts">
+              <a class="btn wa" id="sWa" target="_blank" rel="noopener"></a>
+              <button class="btn ghost sm" id="sCopyLink"></button>
+              <button class="btn ghost sm" id="sCopyMsg"></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pane" data-p="banyak">
+        <div class="card">
+          <h3>Daftar tamu</h3>
+          <p class="sub">Tulis satu tamu per baris. Untuk menambah nomor WhatsApp, pisahkan dengan tanda <b>|</b><br>contoh: <b>Bapak Ahmad | 081234567890</b></p>
+          <label class="f"><span>Nama-nama Tamu</span><textarea id="bList" placeholder="Bapak Ahmad &amp; Keluarga | 081234567890&#10;Ibu Sri Wahyuni&#10;Mas Budi"></textarea></label>
+          <button class="btn full" id="bAdd"></button>
+        </div>
+
+        <div class="card">
+          <h3>Tamu tersimpan</h3>
+          <input class="search" id="bSearch" placeholder="Cari nama tamu..." autocomplete="off">
+          <div class="bar"><span id="bStat">0 tamu</span><button class="btn ghost sm" id="bClear">Hapus Semua</button></div>
+          <div class="list" id="bRows"></div>
+        </div>
+      </section>
+
+      <section class="pane" data-p="pesan">
+        <div class="card">
+          <h3>Pesan WhatsApp</h3>
+          <p class="sub">Pesan ini otomatis terisi saat membagikan undangan. Gunakan kode di bawah, akan diganti otomatis:</p>
+          <div class="tags"><code>{nama}</code><code>{link}</code></div>
+          <label class="f"><span>Isi Pesan</span><textarea id="mText" style="min-height:300px"></textarea></label>
+          <div class="acts">
+            <button class="btn sm" id="mSave">Simpan Pesan</button>
+            <button class="btn ghost sm" id="mReset">Kembalikan Awal</button>
+          </div>
+          <div class="preview-wrap">
+            <small>Pratinjau</small>
+            <div class="preview" id="mPrev"></div>
+          </div>
+        </div>
+      </section>
+
+      <p class="note">Link dibuat dari alamat halaman ini. Pastikan halaman ini dibuka dari alamat undangan yang sudah online agar link bisa dibuka tamu.</p>
+    </main>
+  </div>
+  <div id="toast"></div>
+
+  <script>
+    const PIN_HASH = '992a2724702801afd6ae36ba230ebbf6400b15cf3cda22e5fbd2150606a4dcc0';
+    const KEY_TPL = 'awandila_tpl_v1', KEY_GUEST = 'awandila_tamu_v1', KEY_OK = 'awandila_ok';
+
+    const DEFAULT_TPL = `Assalamu'alaikum Warahmatullahi Wabarakatuh
+
+Kepada Yth.
+Bapak/Ibu/Saudara/i
+*{nama}*
+
+Tanpa mengurangi rasa hormat, perkenankan kami mengundang Bapak/Ibu/Saudara/i untuk hadir dan memberikan doa restu pada acara pernikahan kami:
+
+*Awan & Dila*
+Akad Nikah: Senin, 11 Januari 2027 · 09.00 WIB
+
+Informasi lengkap acara, lokasi, dan ucapan dapat dilihat melalui link undangan berikut:
+👉 {link}
+
+Silakan klik link di atas untuk membuka undangan.
+
+Merupakan suatu kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir.
+
+Wassalamu'alaikum Warahmatullahi Wabarakatuh
+
+Kami yang berbahagia,
+*Awan & Dila*`;
+
+    const IC = {
+      wa: '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.5-.5-1-1.1-1.3-1.7-.1-.2 0-.4.1-.5l.4-.5.3-.4v-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.6.6-.9 1.3-.9 2.1 0 .9.4 1.8 1 2.6 1 1.4 2.3 2.6 3.8 3.3 1.4.6 2 .7 2.8.5.6-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.4-.2Z"/></svg>',
+      link: '<svg viewBox="0 0 24 24"><path d="M10.6 13.4a1 1 0 0 1 0-1.4l3.5-3.5a1 1 0 1 1 1.4 1.4L12 13.4a1 1 0 0 1-1.4 0Zm-2.1 6.4a4.5 4.5 0 0 1-3.2-7.7l2.1-2.1a1 1 0 1 1 1.4 1.4l-2.1 2.1a2.5 2.5 0 0 0 3.5 3.5l2.1-2.1a1 1 0 1 1 1.4 1.4l-2.1 2.1a4.5 4.5 0 0 1-3.1 1.4Zm7.4-6.1a1 1 0 0 1-.7-1.7l2.1-2.1a2.5 2.5 0 0 0-3.5-3.5L11.7 8.5a1 1 0 0 1-1.4-1.4l2.1-2.1a4.5 4.5 0 0 1 6.4 6.4l-2.1 2.1a1 1 0 0 1-.8.2Z"/></svg>',
+      copy: '<svg viewBox="0 0 24 24"><path d="M8 3h11a2 2 0 0 1 2 2v11h-2V5H8V3Zm-3 4h10a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Zm0 2v11h10V9H5Z"/></svg>',
+      add: '<svg viewBox="0 0 24 24"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6V5Z"/></svg>',
+      del: '<svg viewBox="0 0 24 24"><path d="M9 3h6l1 2h4v2H4V5h4l1-2Zm-3 6h12l-1 12H7L6 9Z"/></svg>'
+    };
+
+    const $ = (s, r = document) => r.querySelector(s);
+    const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+    const esc = s => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    function toast(m) {
+      const t = $('#toast'); t.textContent = m; t.classList.add('show');
+      clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2000);
+    }
+
+    async function copy(txt, msg) {
+      try { await navigator.clipboard.writeText(txt); } catch (e) {
+        const t = document.createElement('textarea'); t.value = txt; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove();
+      }
+      toast(msg);
+    }
+
+    async function sha(t) {
+      if (window.crypto && crypto.subtle) {
+        const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t));
+        return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+      }
+      return '';
+    }
+
+    function baseUrl() {
+      const u = new URL(location.href);
+      u.search = ''; u.hash = '';
+      const path = u.pathname.replace(/[^/]*$/, '');
+      return u.protocol === 'file:' ? u.origin + path + 'index.html' : u.origin + path;
+    }
+
+    function makeLink(nama, di) {
+      const q = new URLSearchParams();
+      q.set('to', nama.trim());
+      if (di && di.trim()) q.set('di', di.trim());
+      return baseUrl() + '?' + q.toString().replace(/\+/g, '%20');
+    }
+
+    const tpl = () => localStorage.getItem(KEY_TPL) || DEFAULT_TPL;
+    const message = (nama, link) => tpl().split('{nama}').join(nama.trim()).split('{link}').join(link);
+
+    function phone(p) {
+      let d = (p || '').replace(/\D/g, '');
+      if (!d) return '';
+      if (d.startsWith('0')) d = '62' + d.slice(1);
+      else if (d.startsWith('8')) d = '62' + d;
+      return d;
+    }
+
+    const waUrl = (msg, hp) => 'https://wa.me/' + phone(hp) + '?text=' + encodeURIComponent(msg);
+
+    function unlock() {
+      $('#gate').hidden = true; $('#main').hidden = false; $('#lockBtn').hidden = false;
+      initApp();
+    }
+
+    $('#pinBtn').onclick = async () => {
+      const v = $('#pin').value.trim();
+      if (await sha(v) === PIN_HASH) { sessionStorage.setItem(KEY_OK, '1'); unlock(); }
+      else {
+        const g = $('#gate'); g.classList.remove('err'); void g.offsetWidth; g.classList.add('err');
+        $('#gateMsg').textContent = 'PIN salah, coba lagi';
+      }
+    };
+    $('#pin').onkeydown = e => { if (e.key === 'Enter') $('#pinBtn').click(); };
+    $('#lockBtn').onclick = () => { sessionStorage.removeItem(KEY_OK); location.reload(); };
+    if (sessionStorage.getItem(KEY_OK) === '1') unlock();
+
+    let started = false;
+    function initApp() {
+      if (started) return; started = true;
+
+      $$('#tabs button').forEach((b, i) => b.onclick = () => {
+        $$('#tabs button').forEach(x => x.classList.toggle('on', x === b));
+        $('#tabs i').style.transform = `translateX(${i * 100}%)`;
+        $$('.pane').forEach(p => p.classList.toggle('on', p.dataset.p === b.dataset.t));
+        if (b.dataset.t === 'pesan') preview();
+      });
+
+      $('#sWa').innerHTML = IC.wa + 'Bagikan ke WhatsApp';
+      $('#sCopyLink').innerHTML = IC.link + 'Salin Link';
+      $('#sCopyMsg').innerHTML = IC.copy + 'Salin Pesan';
+      $('#bAdd').innerHTML = IC.add + 'Buat Link Semua Tamu';
+
+      function single() {
+        const nama = $('#sNama').value.trim(), di = $('#sDi').value.trim(), hp = $('#sHp').value;
+        $('#sRes').classList.toggle('on', !!nama);
+        if (!nama) return;
+        const link = makeLink(nama, di);
+        $('#sTo').textContent = nama;
+        $('#sLink').textContent = link; $('#sLink').href = link;
+        $('#sWa').href = waUrl(message(nama, link), hp);
+      }
+      ['sNama', 'sDi', 'sHp'].forEach(id => $('#' + id).addEventListener('input', single));
+      $('#sCopyLink').onclick = () => copy($('#sLink').href, 'Link undangan disalin');
+      $('#sCopyMsg').onclick = () => copy(message($('#sNama').value, $('#sLink').href), 'Pesan undangan disalin');
+      $('#sWa').addEventListener('click', () => {
+        const nama = $('#sNama').value.trim();
+        if (nama) saveGuests([{ nama, di: $('#sDi').value.trim(), hp: $('#sHp').value.trim(), sent: true }]);
+      });
+
+      const load = () => { try { return JSON.parse(localStorage.getItem(KEY_GUEST)) || []; } catch (e) { return []; } };
+      const store = a => localStorage.setItem(KEY_GUEST, JSON.stringify(a));
+
+      function saveGuests(list) {
+        const a = load();
+        list.forEach(g => {
+          const i = a.findIndex(x => x.nama.toLowerCase() === g.nama.toLowerCase());
+          if (i >= 0) a[i] = { ...a[i], ...g, sent: a[i].sent || g.sent };
+          else a.unshift(g);
+        });
+        store(a); render();
+      }
+
+      function render() {
+        const a = load(), q = $('#bSearch').value.trim().toLowerCase();
+        const box = $('#bRows'); box.innerHTML = '';
+        const sent = a.filter(g => g.sent).length;
+        $('#bStat').textContent = `${a.length} tamu · ${sent} terkirim`;
+        const shown = a.filter(g => !q || g.nama.toLowerCase().includes(q));
+        if (!shown.length) { box.innerHTML = '<p class="empty">' + (a.length ? 'Tamu tidak ditemukan' : 'Belum ada tamu') + '</p>'; return; }
+        shown.forEach(g => {
+          const link = makeLink(g.nama, g.di);
+          const r = document.createElement('div'); r.className = 'row' + (g.sent ? ' sent' : '');
+          r.innerHTML = `<span class="av">${esc(g.nama[0].toUpperCase())}</span>
+            <div class="who"><b>${esc(g.nama)}</b><span>${esc(g.hp || g.di || 'Tanpa nomor')}</span></div>
+            <button class="icon-btn" data-a="copy" aria-label="Salin link">${IC.link}</button>
+            <a class="icon-btn wa" data-a="wa" target="_blank" rel="noopener" aria-label="Kirim WhatsApp" href="${waUrl(message(g.nama, link), g.hp)}">${IC.wa}</a>
+            <button class="icon-btn" data-a="del" aria-label="Hapus">${IC.del}</button>`;
+          $('[data-a=copy]', r).onclick = () => copy(link, 'Link untuk ' + g.nama + ' disalin');
+          $('[data-a=wa]', r).addEventListener('click', () => {
+            const all = load(); const i = all.findIndex(x => x.nama === g.nama);
+            if (i >= 0) { all[i].sent = true; store(all); setTimeout(render, 300); }
+          });
+          $('[data-a=del]', r).onclick = () => {
+            if (!confirm('Hapus ' + g.nama + ' dari daftar?')) return;
+            store(load().filter(x => x.nama !== g.nama)); render();
+          };
+          box.appendChild(r);
+        });
+      }
+
+      $('#bAdd').onclick = () => {
+        const rows = $('#bList').value.split('\n').map(l => l.trim()).filter(Boolean).map(l => {
+          const [nama, hp] = l.split('|').map(x => (x || '').trim());
+          return { nama, hp: hp || '', di: '', sent: false };
+        }).filter(g => g.nama);
+        if (!rows.length) { toast('Tulis minimal satu nama tamu'); return; }
+        saveGuests(rows); $('#bList').value = '';
+        toast(rows.length + ' link undangan dibuat');
+      };
+      $('#bSearch').addEventListener('input', render);
+      $('#bClear').onclick = () => { if (confirm('Hapus semua tamu tersimpan?')) { store([]); render(); } };
+
+      function preview() {
+        const nama = 'Bapak Ahmad & Keluarga';
+        $('#mPrev').textContent = ($('#mText').value || DEFAULT_TPL).split('{nama}').join(nama).split('{link}').join(makeLink(nama));
+      }
+      $('#mText').value = tpl();
+      $('#mText').addEventListener('input', preview);
+      $('#mSave').onclick = () => {
+        const v = $('#mText').value.trim();
+        if (!v.includes('{link}')) { toast('Pesan harus memuat {link}'); return; }
+        localStorage.setItem(KEY_TPL, v); toast('Pesan disimpan'); single(); render();
+      };
+      $('#mReset').onclick = () => { localStorage.removeItem(KEY_TPL); $('#mText').value = DEFAULT_TPL; preview(); single(); render(); toast('Pesan dikembalikan ke awal'); };
+
+      render();
+    }
+  </script>
+</body>
+
+</html>
