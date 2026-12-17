@@ -113,71 +113,13 @@
       opacity: .85
     }
 
-    .lock-btn {
-      position: absolute;
-      z-index: 1;
-      top: 14px;
-      right: 14px;
-      padding: 6px 12px;
-      border-radius: 20px;
-      font-size: .6rem;
-      font-weight: 600;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      color: var(--cream-2);
-      border: 1px solid rgba(233, 207, 152, .5)
-    }
 
-    .gate {
-      margin-top: 40px;
-      padding: 26px 20px;
-      border-radius: 24px;
-      background: #fff;
-      box-shadow: 0 18px 40px rgba(42, 8, 16, .12), 0 0 0 1px rgba(196, 154, 85, .35);
-      text-align: center
-    }
 
-    .gate h2 {
-      font-family: 'Cormorant Garamond', serif;
-      font-weight: 400;
-      font-size: 1.6rem;
-      color: var(--maroon)
-    }
 
-    .gate p {
-      margin-top: 4px;
-      font-size: .72rem;
-      color: var(--muted)
-    }
 
-    .pin {
-      width: 100%;
-      margin-top: 18px;
-      padding: 14px;
-      border-radius: 14px;
-      border: 1.5px solid rgba(196, 154, 85, .5);
-      background: var(--cream);
-      text-align: center;
-      font-size: 1.4rem;
-      letter-spacing: .5em;
-      outline: none
-    }
 
-    .pin:focus {
-      border-color: var(--maroon-l)
-    }
 
-    .gate.err .pin {
-      border-color: #c0392b;
-      animation: shake .4s
-    }
 
-    .gate-msg {
-      min-height: 1.2em;
-      margin-top: 8px;
-      font-size: .68rem;
-      color: #c0392b
-    }
 
     .tabs {
       position: relative;
@@ -605,39 +547,18 @@
       }
     }
 
-    @keyframes shake {
-
-      20%,
-      60% {
-        transform: translateX(-6px)
-      }
-
-      40%,
-      80% {
-        transform: translateX(6px)
-      }
-    }
   </style>
 </head>
 
 <body>
   <div class="app">
     <header class="head">
-      <button class="lock-btn" id="lockBtn" hidden>Kunci</button>
       <small>Khusus Pengantin</small>
       <h1>Awan <em>&amp;</em> Dila</h1>
       <p>Buat &amp; bagikan undangan untuk setiap tamu</p>
     </header>
 
-    <section class="gate" id="gate">
-      <h2>Masukkan PIN</h2>
-      <p>Halaman ini hanya untuk kedua mempelai</p>
-      <input class="pin" id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="••••••">
-      <div class="gate-msg" id="gateMsg"></div>
-      <button class="btn full" id="pinBtn">Masuk</button>
-    </section>
-
-    <main id="main" hidden>
+    <main id="main">
       <nav class="tabs" id="tabs">
         <button class="on" data-t="satu">Satu Tamu</button>
         <button data-t="banyak">Banyak Tamu</button>
@@ -705,8 +626,7 @@
   <div id="toast"></div>
 
   <script>
-    const PIN_HASH = '992a2724702801afd6ae36ba230ebbf6400b15cf3cda22e5fbd2150606a4dcc0';
-    const KEY_TPL = 'awandila_tpl_v1', KEY_GUEST = 'awandila_tamu_v1', KEY_OK = 'awandila_ok';
+    const KEY_TPL = 'awandila_tpl_v1', KEY_GUEST = 'awandila_tamu_v1';
 
     const DEFAULT_TPL = `Assalamu'alaikum Warahmatullahi Wabarakatuh
 
@@ -755,14 +675,6 @@ Kami yang berbahagia,
       toast(msg);
     }
 
-    async function sha(t) {
-      if (window.crypto && crypto.subtle) {
-        const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t));
-        return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
-      }
-      return '';
-    }
-
     function baseUrl() {
       const u = new URL(location.href);
       u.search = ''; u.hash = '';
@@ -790,26 +702,7 @@ Kami yang berbahagia,
 
     const waUrl = (msg, hp) => 'https://wa.me/' + phone(hp) + '?text=' + encodeURIComponent(msg);
 
-    function unlock() {
-      $('#gate').hidden = true; $('#main').hidden = false; $('#lockBtn').hidden = false;
-      initApp();
-    }
-
-    $('#pinBtn').onclick = async () => {
-      const v = $('#pin').value.trim();
-      if (await sha(v) === PIN_HASH) { sessionStorage.setItem(KEY_OK, '1'); unlock(); }
-      else {
-        const g = $('#gate'); g.classList.remove('err'); void g.offsetWidth; g.classList.add('err');
-        $('#gateMsg').textContent = 'PIN salah, coba lagi';
-      }
-    };
-    $('#pin').onkeydown = e => { if (e.key === 'Enter') $('#pinBtn').click(); };
-    $('#lockBtn').onclick = () => { sessionStorage.removeItem(KEY_OK); location.reload(); };
-    if (sessionStorage.getItem(KEY_OK) === '1') unlock();
-
-    let started = false;
-    function initApp() {
-      if (started) return; started = true;
+    (function initApp() {
 
       $$('#tabs button').forEach((b, i) => b.onclick = () => {
         $$('#tabs button').forEach(x => x.classList.toggle('on', x === b));
@@ -907,7 +800,7 @@ Kami yang berbahagia,
       $('#mReset').onclick = () => { localStorage.removeItem(KEY_TPL); $('#mText').value = DEFAULT_TPL; preview(); single(); render(); toast('Pesan dikembalikan ke awal'); };
 
       render();
-    }
+    })();
   </script>
 </body>
 
